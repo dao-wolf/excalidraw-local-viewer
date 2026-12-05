@@ -25,7 +25,8 @@
   fetch('boards/' + encodeURIComponent(board))
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
-      render({ elements: data.elements || [], appState: { viewBackgroundColor: '#ffffff', name: base }, scrollToContent: true });
+      // files: picture data for image elements; without it pictures show as broken icons
+      render({ elements: data.elements || [], files: data.files || {}, appState: { viewBackgroundColor: '#ffffff', name: base }, scrollToContent: true });
     })
     .catch(function (err) {
       // The default sample may be absent when --boards points at another folder: start empty, say nothing.
