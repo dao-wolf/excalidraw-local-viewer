@@ -28,8 +28,10 @@
   fetch('boards/' + encodeURIComponent(board))
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
-      // files: picture data for image elements; without it pictures show as broken icons
-      render({ elements: data.elements || [], files: data.files || {}, appState: { viewBackgroundColor: '#ffffff', name: base }, scrollToContent: true });
+      // files: picture data for image elements; without it pictures show as broken icons.
+      // The canvas colour comes from the board when it has one (a board converted from Miro keeps Miro's grey).
+      var canvas = (data.appState && data.appState.viewBackgroundColor) || '#ffffff';
+      render({ elements: data.elements || [], files: data.files || {}, appState: { viewBackgroundColor: canvas, name: base }, scrollToContent: true });
     })
     .catch(function (err) {
       // The default sample may be absent when --boards points at another folder: start empty, say nothing.
