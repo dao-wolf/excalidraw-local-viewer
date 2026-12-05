@@ -14,6 +14,13 @@ class LoadsTheWholeBoard(unittest.TestCase):
         self.assertIsNotNone(call, "the board-loading render call was not found")
         self.assertRegex(call.group(0), r"files:\s*data\.files\b")
 
+    def test_canvas_colour_comes_from_the_board(self):
+        # A board's own appState.viewBackgroundColor is used, with white when it has none.
+        src = open(APP, encoding="utf-8").read()
+        self.assertRegex(src, r"data\.appState\s*&&\s*data\.appState\.viewBackgroundColor\)\s*\|\|\s*'#ffffff'")
+        call = re.search(r"render\(\{\s*elements:\s*data\.elements[^;]*\}\);", src, re.S)
+        self.assertRegex(call.group(0), r"viewBackgroundColor:\s*canvas\b")
+
 
 if __name__ == "__main__":
     unittest.main()
